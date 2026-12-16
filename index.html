@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="Grammar Quest - học 26 chủ điểm ngữ pháp TOEIC qua bài học, mini game và bài thi tổng hợp.">
+  <title>Grammar Quest – TOEIC Grammar Adventure</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="battle.css">
+  <script src="game.js" defer></script>
+  <script src="questions-extra.js" defer></script>
+  <script src="battle.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" id="brandHome" aria-label="Grammar Quest - Trang chủ">
+        <span class="brand-mark">GQ</span>
+        <span class="brand-name">GRAMMAR <b>QUEST</b></span>
+      </a>
+      <div class="topbar-right">
+        <div class="xp-chip"><span>✦</span><b id="headerLevel">LV. 01</b><span id="headerXP">0 XP</span></div>
+        <div class="xp-chip coin-chip"><span>🪙</span><b id="headerCoins">0</b></div>
+        <button class="icon-button" id="shopButtonTop" type="button" aria-label="Cửa hàng">👕</button>
+        <button class="icon-button" id="homeButtonTop" type="button" aria-label="Về trang chủ">⌂</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- HOME / CHAPTER LIBRARY -->
+      <section class="screen home-screen is-active" id="homeScreen" aria-labelledby="homeTitle">
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <div class="eyebrow"><span>✦</span> TOEIC GRAMMAR ADVENTURE</div>
+            <h1 id="homeTitle">Chinh phục ngữ pháp.<br><span>Mở khóa tri thức.</span></h1>
+            <p>Hoàn thành 26 chapter, vượt qua các thử thách tổng hợp và đánh bại Grammar Guardian trong kỳ thi cuối khóa.</p>
+            <div class="hero-actions">
+              <button class="button button-primary button-large" id="continueButton" type="button">Tiếp tục hành trình <span>➜</span></button>
+              <span class="hero-note" id="nextLessonLabel">Bắt đầu từ Chapter 01</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+            <div class="hero-star star-a">✦</div><div class="hero-star star-b">✧</div>
+            <div class="hero-monster"><div class="hero-horns"><i></i><i></i></div><div class="hero-eyes"><i></i><i></i></div><div class="hero-mouth"></div></div>
+            <div class="hero-art-label">GRAMMAR GUARDIAN <b>LV. 26</b></div>
+          </div>
+        </section>
+
+        <section class="stat-grid" aria-label="Thống kê học tập">
+          <article class="stat-card"><span class="stat-icon">📘</span><div><strong id="statChapters">0 / 26</strong><small>Chapter hoàn thành</small></div></article>
+          <article class="stat-card"><span class="stat-icon">⭐</span><div><strong id="statXP">0 XP</strong><small>Kinh nghiệm tích lũy</small></div></article>
+          <article class="stat-card"><span class="stat-icon">🏆</span><div><strong id="statReviews">0 / 8</strong><small>Checkpoint vượt qua</small></div></article>
+          <article class="stat-card"><span class="stat-icon">🎯</span><div><strong id="statAccuracy">—</strong><small>Độ chính xác gần nhất</small></div></article>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="eyebrow">YOUR LEARNING MAP</div><h2>26 Chapter ngữ pháp</h2><p>Học lý thuyết, luyện tập và vượt qua trận đấu của từng chủ điểm.</p></div><div class="section-counter" id="chapterCounter">0/26</div></div>
+          <div class="overall-progress"><span id="overallProgress"></span></div>
+          <div class="chapter-grid" id="chapterGrid"></div>
+        </section>
+
+        <section class="section-block review-section">
+          <div class="section-heading"><div><div class="eyebrow">CHECKPOINT TRIALS</div><h2>Thử thách ôn tập</h2><p>Cứ mỗi 3 chapter, bạn sẽ gặp một bài kiểm tra tổng hợp.</p></div><span class="section-badge">8 bài</span></div>
+          <div class="review-grid" id="reviewGrid"></div>
+        </section>
+
+        <section class="final-exam-panel" id="finalExamPanel">
+          <div class="final-exam-icon">🏅</div>
+          <div class="final-exam-copy"><div class="eyebrow">THE ULTIMATE CHALLENGE</div><h2>Final Grammar Exam</h2><p>52 câu hỏi · 45 phút · Tổng hợp cả 26 chủ điểm. Mở khóa sau khi hoàn thành toàn bộ chapter.</p></div>
+          <button class="button button-primary" id="finalExamButton" type="button" disabled>Chưa mở khóa</button>
+        </section>
+      </section>
+
+      <!-- LESSON SCREEN -->
+      <section class="screen lesson-screen" id="lessonScreen" hidden aria-labelledby="lessonTitle">
+        <button class="back-link" id="backToHomeFromLesson" type="button">← Về bản đồ học tập</button>
+        <div class="lesson-hero">
+          <div><div class="eyebrow" id="lessonEyebrow">CHAPTER 01 · GRAMMAR LESSON</div><h1 id="lessonTitle">Tên chapter</h1><p id="lessonSummary"></p></div>
+          <div class="lesson-number" id="lessonNumber">01</div>
+        </div>
+        <div class="lesson-layout">
+          <article class="lesson-main">
+            <section class="lesson-card"><div class="lesson-card-heading"><span class="lesson-icon">🧠</span><div><div class="eyebrow">CORE THEORY</div><h2>Kiến thức trọng tâm</h2></div></div><div id="lessonRules" class="theory-list"></div></section>
+            <section class="lesson-card"><div class="lesson-card-heading"><span class="lesson-icon">🧩</span><div><div class="eyebrow">FORMULA & STRUCTURE</div><h2>Công thức cần nhớ</h2></div></div><div id="lessonPatterns" class="pattern-list"></div></section>
+            <section class="lesson-card"><div class="lesson-card-heading"><span class="lesson-icon">🔎</span><div><div class="eyebrow">RECOGNITION CLUES</div><h2>Dấu hiệu nhận biết</h2></div></div><div id="lessonSignals" class="signal-list"></div></section>
+            <section class="lesson-card"><div class="lesson-card-heading"><span class="lesson-icon">💬</span><div><div class="eyebrow">EXAMPLES</div><h2>Ví dụ thực tế</h2></div></div><div id="lessonExamples" class="example-list"></div></section>
+            <section class="lesson-card tip-card"><div class="lesson-card-heading"><span class="lesson-icon">⚠️</span><div><div class="eyebrow">TOEIC TIPS</div><h2>Lưu ý dễ nhầm</h2></div></div><ul id="lessonTips"></ul></section>
+          </article>
+          <aside class="lesson-sidebar">
+            <div class="sidebar-card"><div class="eyebrow">CHAPTER PROGRESS</div><div class="sidebar-progress-number" id="lessonProgressText">Chưa hoàn thành</div><div class="small-progress"><span id="lessonProgressBar"></span></div><p id="lessonProgressHint">Đọc lý thuyết và hoàn thành bài luyện tập để mở chapter kế tiếp.</p><button class="button button-primary button-full" id="startChapterQuiz" type="button">Bắt đầu trận đấu <span>⚔</span></button></div>
+            <div class="sidebar-card sidebar-objective"><div class="eyebrow">LEARNING OBJECTIVES</div><h3>Sau bài này, bạn có thể:</h3><ul id="lessonObjectives"></ul></div>
+            <div class="sidebar-card source-card"><div class="eyebrow">GIÁO TRÌNH</div><p id="lessonSource"></p><small>Nội dung được diễn giải và biên soạn lại cho mục đích học tập trong ứng dụng.</small></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- QUIZ / BATTLE SCREEN -->
+      <section class="screen quiz-screen" id="quizScreen" hidden aria-labelledby="quizTitle">
+        <div class="quiz-header"><button class="back-link" id="exitQuizButton" type="button">← Thoát bài</button><div class="quiz-mode-label" id="quizModeLabel">CHAPTER BATTLE</div><div class="timer-chip" id="timerChip" hidden>⏱ <b id="timerText">45:00</b></div></div>
+        <div class="quiz-title-row"><div><div class="eyebrow" id="quizEyebrow">CHAPTER 01</div><h1 id="quizTitle">Grammar Battle</h1><p id="quizSubtitle">Trả lời chính xác để chiến thắng.</p></div><div class="quiz-score"><small>YOUR SCORE</small><strong id="quizScore">0</strong></div></div>
+        <div class="arena" id="arena" hidden>
+          <div class="info-box enemy-box"><div class="ib-row"><b id="enName">Wild Verb</b><span id="enLv">Lv.1</span></div><div class="hp"><i id="enHp"></i></div><small id="enHpText">HP</small></div>
+          <div class="sprite enemy" id="enSprite"></div>
+          <div class="sprite player"><div id="plAvatar"></div><div class="pet" id="plPet"></div></div>
+          <div class="info-box player-box"><div class="ib-row"><b>BẠN</b><span id="plLv">Lv.1</span></div><div class="hp"><i id="plHp"></i></div><small id="plHpText">HP</small><small id="arScore">★ 0</small></div>
+          <div class="fx" id="fx"></div>
+        </div>
+        <div class="battle-hud" id="battleHud">
+          <div class="battle-player"><div class="hud-label">🛡️ PLAYER HP <b id="playerHpText">3 / 3</b></div><div class="health-track"><span id="playerHpBar"></span></div><div id="playerHearts" class="player-hearts">❤️ ❤️ ❤️</div></div>
+          <div class="battle-monster-wrap"><div class="battle-monster-mini"><i></i><i></i><span></span></div><div class="hud-label">👾 GRAMMAR GUARDIAN <b id="bossHpText">6 HP</b></div><div class="health-track boss-health"><span id="bossHpBar"></span></div></div>
+        </div>
+        <div class="quiz-progress-row"><span id="questionNumber">QUESTION 01 / 06</span><span id="questionTopic">PRESENT TENSES</span></div>
+        <div class="quiz-progress"><span id="quizProgressBar"></span></div>
+        <article class="question-panel">
+          <div class="question-kicker">CHOOSE THE BEST ANSWER</div>
+          <h2 id="quizQuestion">Question text</h2>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="answer-feedback" id="answerFeedback" hidden></div>
+          <div class="quiz-actions"><span id="quizHint">Chọn đáp án đúng để tấn công!</span><button class="button button-primary" id="nextQuestionButton" type="button" hidden>Câu tiếp theo →</button></div>
+        </article>
+        <div class="question-map" id="questionMap" hidden></div>
+      </section>
+
+      <!-- RESULT SCREEN -->
+      <section class="screen result-screen" id="resultScreen" hidden aria-labelledby="resultTitle">
+        <button class="back-link" id="resultHomeButton" type="button">← Về bản đồ học tập</button>
+        <div class="result-heading"><div class="result-trophy" id="resultTrophy">🏆</div><div class="eyebrow" id="resultEyebrow">QUEST COMPLETE</div><h1 id="resultTitle">Bạn đã hoàn thành!</h1><p id="resultMessage"></p></div>
+        <div class="result-main-card"><div class="result-big-score"><small>FINAL SCORE</small><strong id="resultScore">0</strong><span>POINTS</span></div><div class="result-stats-grid"><div><b id="resultCorrect">0/6</b><small>Câu đúng</small></div><div><b id="resultAccuracy">0%</b><small>Chính xác</small></div><div><b id="resultXP">+0 XP</b><small>XP nhận được</small></div><div><b id="resultTime">—</b><small>Thời gian</small></div></div></div>
+        <section class="review-answer-panel"><div class="section-heading"><div><div class="eyebrow">LEARNING REVIEW</div><h2>Ôn lại câu trả lời</h2><p>Xem giải thích cho từng câu để hiểu vì sao đáp án đúng.</p></div></div><div id="resultAnswerList" class="result-answer-list"></div></section>
+        <div class="result-actions"><button class="button button-primary button-large" id="retryButton" type="button">Thử lại ↻</button><button class="button button-secondary button-large" id="continueResultButton" type="button">Tiếp tục →</button></div>
+      </section>
+
+      <!-- SHOP SCREEN -->
+      <section class="screen shop-screen" id="shopScreen" hidden aria-labelledby="shopTitle">
+        <button class="back-link" id="shopBack" type="button">← Về bản đồ học tập</button>
+        <div class="shop-head"><div><div class="eyebrow">GRAMMAR BOUTIQUE</div><h1 id="shopTitle">Cửa hàng</h1><p>Dùng xu kiếm được từ các trận đấu để thay đồ cho nhân vật và phụ kiện cho thú cưng.</p></div><div class="xp-chip coin-chip big"><span>🪙</span><b id="shopCoins">0</b></div></div>
+        <div class="shop-layout"><div class="shop-preview"><div class="preview-stage"><div id="pvAvatar"></div><div class="pet" id="pvPet"></div></div></div>
+        <div><div class="shop-tabs" id="shopTabs"><button data-tab="outfit">👕 Trang phục</button><button data-tab="acc">🎀 Phụ kiện pet</button><button data-tab="pet">🐾 Thú cưng</button></div><div class="shop-grid" id="shopGrid"></div></div></div>
+      </section>
+    </main>
+
+    <footer class="app-footer"><span>GRAMMAR QUEST</span><span>LEARN · PLAY · LEVEL UP</span></footer>
+  </div>
+  <div class="pause-overlay" id="pauseOverlay" hidden><div class="pause-card"><div class="pause-icon">Ⅱ</div><div class="eyebrow">TAKE A BREATHER</div><h2>Tạm dừng hành trình</h2><p>Bạn có thể quay lại trận đấu bất cứ lúc nào.</p><button class="button button-primary button-large" id="resumeButton" type="button">Tiếp tục chơi</button><button class="text-button" id="quitButton" type="button">Thoát về bản đồ</button></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
